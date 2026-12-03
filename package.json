@@ -1,0 +1,28 @@
+{
+  "name": "antigravity-smart-proxy",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-TUN, update-proof auto-switching local smart proxy wrapper for Google Antigravity on Windows (WireGuard <-> Clash Verge / System Proxy).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HiiragiNemu/antigravity-smart-proxy.git"
+  },
+  "homepage": "https://github.com/HiiragiNemu/antigravity-smart-proxy#readme",
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "clash-verge",
+    "wireguard",
+    "proxy",
+    "windows",
+    "zero-tun"
+  ],
+  "scripts": {
+    "start": "node smart-proxy.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

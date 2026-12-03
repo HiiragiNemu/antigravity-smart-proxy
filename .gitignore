@@ -1,0 +1,11 @@
+node_modules/
+backup-shortcuts/
+dist/
+*.log
+*.log.*
+*.bak
+*.lnk
+*.zip
+.env
+.env.*
+.DS_Store
