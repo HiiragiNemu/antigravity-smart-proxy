@@ -298,11 +298,13 @@ export function shouldRewrapAntigravityProcess(
 
 function getWatchedWrapperPaths() {
   const localAppData = process.env.LOCALAPPDATA || '';
+  const programFiles = process.env.ProgramFiles || '';
   const appData = process.env.APPDATA || '';
   const userProfile = process.env.USERPROFILE || '';
   const oneDrive = process.env.OneDrive || process.env.OneDriveConsumer || '';
   const paths = [];
   if (localAppData) paths.push(path.join(localAppData, 'Programs', 'antigravity', 'Antigravity.exe'));
+  if (programFiles) paths.push(path.join(programFiles, 'Antigravity', 'Antigravity.exe'));
   if (appData) {
     paths.push(path.join(appData, 'Antigravity', 'lockfile'));
     paths.push(path.join(appData, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Antigravity.lnk'));

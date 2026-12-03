@@ -9,6 +9,10 @@ $backupDir = Join-Path $baseDir 'backup-shortcuts'
 New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
 
 $agExe = Join-Path $env:LOCALAPPDATA 'Programs\antigravity\Antigravity.exe'
+if (-not (Test-Path -LiteralPath $agExe -PathType Leaf)) {
+    $altExe = Join-Path $env:ProgramFiles 'Antigravity\Antigravity.exe'
+    if (Test-Path -LiteralPath $altExe -PathType Leaf) { $agExe = $altExe }
+}
 $wscript = Join-Path $env:SystemRoot 'System32\wscript.exe'
 $launcherVbs = Join-Path $baseDir 'Launch-Antigravity.vbs'
 $expectedArgs = "//nologo `"$launcherVbs`""

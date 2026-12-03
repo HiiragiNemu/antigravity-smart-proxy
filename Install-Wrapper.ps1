@@ -1,6 +1,10 @@
 $ErrorActionPreference = 'Stop'
 $baseDir = $PSScriptRoot
 $agExe = Join-Path $env:LOCALAPPDATA 'Programs\antigravity\Antigravity.exe'
+if (-not (Test-Path -LiteralPath $agExe -PathType Leaf)) {
+    $altExe = Join-Path $env:ProgramFiles 'Antigravity\Antigravity.exe'
+    if (Test-Path -LiteralPath $altExe -PathType Leaf) { $agExe = $altExe }
+}
 $wscript = Join-Path $env:SystemRoot 'System32\wscript.exe'
 $daemonVbs = Join-Path $baseDir 'Start-SmartProxyHidden.vbs'
 

@@ -1,6 +1,6 @@
 {
   "name": "antigravity-smart-proxy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "license": "MIT",
   "description": "Zero-TUN, update-proof auto-switching local smart proxy wrapper for Google Antigravity on Windows (WireGuard <-> Clash Verge / System Proxy).",

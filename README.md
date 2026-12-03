@@ -41,13 +41,13 @@
   cd antigravity-smart-proxy
   ```
 
-### 2. 一键安装（无需管理员权限）
+### 2. 一键安装（无需管理员权限，支持直接双击）
 
-在 PowerShell 中运行：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Install-Wrapper.ps1
-```
+- **方式 A（最简单 · 直接双击）**：在解压后的文件夹里双击 **`Install.bat`** 即可完成全部配置！
+- **方式 B（命令行）**：
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\Install-Wrapper.ps1
+  ```
 
 安装脚本会自动完成：
 1. 在当前用户注册表 `HKCU\...\Run` 注册静默开机自启看门狗 `AntigravitySmartProxy`；
@@ -62,7 +62,8 @@ powershell -ExecutionPolicy Bypass -File .\Install-Wrapper.ps1
 
 ## 查看实时状态
 
-随时在浏览器或 PowerShell 查看代理当前模式、上游端口与活跃连接数：
+- **最简单**：直接双击 **`Check-Status.bat`**（自动显示当前是 `clash` 还是 `direct/WireGuard`、Antigravity 是否已接管以及实时出口地区 `loc/colo`）。
+- **或命令行查看**：
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:17897/__status -NoProxy
@@ -103,7 +104,7 @@ Invoke-RestMethod http://127.0.0.1:17897/__status -NoProxy
 
 ## 一键卸载与还原
 
-运行卸载脚本即可停止看门狗与代理、移除开机自启，并将备份的原始快捷方式和 `antigravity://` 协议项完整还原：
+直接双击 **`Uninstall.bat`**（或运行下面命令）即可停止看门狗与代理、移除开机自启，并将备份的原始快捷方式和 `antigravity://` 协议项完整还原：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Uninstall-Wrapper.ps1
